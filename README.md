@@ -1,14 +1,10 @@
-# 🎬 MDb Movies Financial & Audience Analytics Dashboard
+# MDb Movies Financial & Audience Analytics Dashboard
 
-![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
-![DAX](https://img.shields.io/badge/DAX-Financial_ROI-blue?style=for-the-badge)
-![Power Query](https://img.shields.io/badge/Power_Query-ETL-green?style=for-the-badge)
-![Author](https://img.shields.io/badge/Author-Ahmed_Mohamed-cyan?style=for-the-badge)
-![License](https://img.shields.io/badge/License-MIT-purple?style=for-the-badge)
+**Tools:** Power BI, DAX, Power Query
 
 ---
 
-## 📌 Executive Summary
+## Executive Summary
 
 The **MDb Movies Financial & Audience Analytics Dashboard** is an entertainment analytics platform built in **Power BI**. It transforms global film industry datasets—spanning production budgets, worldwide box-office revenue, audience ratings, vote counts, genres, film directors, lead actors, and release dates—into interactive business insights.
 
@@ -16,17 +12,17 @@ Evaluating a multi-decade film catalog, the model reveals **$528.25 Billion in T
 
 ---
 
-## 🖼️ Visual Preview & Media Assets
+## Visual Preview & Media Assets
 
-### 📊 Interactive Dashboard Snapshot
+### Interactive Dashboard Snapshot
 ![MDb Movies Analysis Dashboard](dashboard.png)
 
-### 📄 Executive PDF Report
-- 📄 **[Download / View PDF Executive Report](report.pdf)** - Deep-dive financial and audience analytics documentation.
+### Executive PDF Report
+- **[Download / View PDF Executive Report](report.pdf)** - Deep-dive financial and audience analytics documentation.
 
 ---
 
-## 🎯 Business Problem & Analytical Objectives
+## Business Problem & Analytical Objectives
 
 Film studios and production investors require data-backed strategies to navigate project risks:
 1. **Financial ROI vs. Budget**: Does higher production budget consistently yield higher net profit and ROI percentage?
@@ -36,23 +32,23 @@ Film studios and production investors require data-backed strategies to navigate
 
 ---
 
-## 🏗️ Data Architecture & Star Schema Model
+## Data Architecture & Star Schema Model
 
 The dataset was ingested, cleaned, and unpivoted in **Power Query**, establishing a robust dimensional model:
 
 ```
-                  ┌──────────────────────┐
-                  │     Dim_Calendar     │
-                  └──────────┬───────────┘
-                             │ (1:N)
-┌────────────────┐  (1:N)  ┌─┴─────────────────────────┐  (N:1)   ┌────────────────┐
+                         ┌──────────────────────┐
+                         │     Dim_Calendar     │
+                         └──────────┬───────────┘
+                                    │ (1:N)
+┌────────────────┐  (1:N)  ┌────────┴──────────────────┐  (N:1)   ┌────────────────┐
 │   Dim_Genre    ├────────►│        Fact_Movies        │◄─────────┤  Dim_Director  │
 └────────────────┘         └───────────────────────────┘          └────────────────┘
 ```
 
 ---
 
-## 📐 Key DAX Measures
+## Key DAX Measures
 
 ```dax
 // 1. Total Box-Office Revenue ($528.25bn)
@@ -71,13 +67,13 @@ ROI % = DIVIDE([Total Profit], [Total Budget], 0)
 Avg Rating = AVERAGE(Fact_Movies[Vote_Average])
 
 // 6. Top Profitable Movie Title
-Top Profitable Movie = 
+Top Profitable Movie =
 TOPN(1, VALUES(Fact_Movies[Title]), [Total Profit], DESC)
 ```
 
 ---
 
-## 📈 Dashboard Features & Navigation Pages
+## Dashboard Features & Navigation Pages
 
 1. **Financial Performance & ROI Page**:
    - Executive KPIs: Total Revenue ($528.25bn) | Budget ($170.52bn) | Profit ($357.73bn) | ROI (209.79%).
@@ -94,7 +90,7 @@ TOPN(1, VALUES(Fact_Movies[Title]), [Total Profit], DESC)
 
 ---
 
-## 💡 Strategic Industry Takeaways
+## Strategic Industry Takeaways
 
 - **High ROI Genres**: Animation and Sci-Fi demonstrate the highest average ROI percentage despite moderate production budgets.
 - **Budget Risk Threshold**: Production budgets exceeding $200M show diminishing returns unless backed by established franchise intellectual property.
@@ -102,21 +98,21 @@ TOPN(1, VALUES(Fact_Movies[Title]), [Total Profit], DESC)
 
 ---
 
-## 🛠️ How to Open & Run
+## How to Open & Run
 
 1. Clone this repository:
-   ```bash
-   git clone https://github.com/albashmohandisahmed/mdb-movies-analysis-dashboard.git
-   ```
+```bash
+git clone https://github.com/albashmohandisahmed/mdb-movies-analysis-dashboard.git
+```
 2. Open `dashboard.png` or `report.pdf` to examine the visual layouts and DAX metrics.
 
 ---
 
-## 👨‍💻 Author & Contact
+## Author & Contact
 
 **Ahmed Mohamed Abd El Hamid**  
 *Data Analyst | Business Intelligence Analyst*  
-📍 Cairo, Egypt  
-📧 **Email**: [albashmohandisahmed@gmail.com](mailto:albashmohandisahmed@gmail.com)  
-🔗 **LinkedIn**: [linkedin.com/in/ahmed-mohamed-abd-el-hamid-ali](https://linkedin.com/in/ahmed-mohamed-abd-el-hamid-ali)  
-🐙 **GitHub**: [github.com/albashmohandisahmed](https://github.com/albashmohandisahmed)
+Cairo, Egypt  
+- **Email**: [albashmohandisahmed@gmail.com](mailto:albashmohandisahmed@gmail.com)
+- **LinkedIn**: [linkedin.com/in/ahmed-mohamed-abd-el-hamid-ali](https://linkedin.com/in/ahmed-mohamed-abd-el-hamid-ali)
+- **GitHub**: [github.com/albashmohandisahmed](https://github.com/albashmohandisahmed)
